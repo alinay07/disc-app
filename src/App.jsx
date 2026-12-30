@@ -2,120 +2,109 @@ import { useState } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
+import { students } from './students'
 import './App.css'
 
+
+
+function NavBar({page, setPage, likedCount}) {
+  return(
+    <header className="navbar">
+      <span className="logo">Wildcat Connect</span>
+      <nav className = "nav-links" aria-label="Main navigation">
+        <button className={page === 'explore' ? 'active' : ''} onClick={() => setPage('explore')}>Explore</button>
+        <button className={page === 'connections  ' ? 'active' : ''} onClick={() => setPage('matches')}>Matches ({likedCount})</button>
+        <button className={page === 'profile' ? 'active' : ''} onClick={() => setPage('profile')}>Profile</button>
+      </nav>
+    </header>
+  )
+}
+
+function FilterBar({filters, setFilters}) {
+  return(
+    <div className="filter-wrap">
+      <div className="filter-bar">
+        <input className="filter-field" type="search" placeholder="Search" aria-label="Search students" value={filters.search} onChange={(e) => setFilters({...filters, search: event.target.value})}/>
+        <select className="filter-field" aria-label="Filter by major" value={filters.major} onChange={(e) => setFilters({...filters, major: event.target.value})}>
+          <option value="">Major</option>
+          <option value="CS">CS</option>
+          <option value="Econ">Econ</option>
+          <option value="Biology">Biology</option>
+          <option value="Music">Music</option>
+          <option value="Physics">Physics</option>
+        </select>
+        <select className="filter-field" aria-label="Filter by graduation year" value={filters.year} onChange={(e) => setFilters({...filters, year: event.target.value})}>
+          <option value="">Graduation Year</option>
+          <option value="2027">2027</option>
+          <option value="2028">2028</option>
+          <option value="2029">2029</option>
+        </select>
+        <select className="filter-field" aria-label="Filter by interests" value={filters.interests} onChange={(e) => setFilters({...filters, interests: event.target.value})}>
+          <option value="">Interests</option>
+          <option value="Coding">Coding</option>
+          <option value="Coffee">Coffee</option>
+          <option value="Basketball">Basketball</option>
+          <option value="Food">Food</option>
+          <option value="Study">Study</option>
+          <option value="Cooking">Cooking</option>
+          <option value="Music">Music</option>
+          <option value="Concert">Concert</option>
+          <option value="Board games">Board games</option>
+        </select>
+        <button className="btn-apply" onClick={() => setFilters(noFilters)}>Clear Filters</button>
+      </div>
+    </div>
+  )
+}
+
+function ProfileCard({student, isLiked, onLike}) {
+  return(
+    <article className="profile-card">
+      <div className="card-header">
+        <span className="match-badge">{student.match}% Match</span>
+        <div className="card-avatar" aria-hidden="true"></div>
+      </div>
+      <div className="card-body">
+        <h2 className="card-name">{student.name}</h2>
+         <p className="card-meta">{student.major} · Class of {student.year}</p>
+         <p className="card-bio">{student.bio}</p>
+         <div className="tag-row">
+          {student.interests.map((interest) => (
+            <span className="tag" key={interest}>{interest}</span>
+          ))}
+        </div>
+        <button className={isLiked ? 'btn-heart liked' : 'btn-heart'} onClick={onLike}>{isLiked ? '♥ Liked' : '♡ Like'}</button>
+      </div>
+    </article>
+  )
+}
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [page, setPage] = useState('explore')
+  const [filters, setFilters] = useState(noFilters)
+  const [likedIds, setLikedIds] = useState([])
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+  useEffect(() => {console.log('Liked student ids:', likedIds)}, [likedIds])
+  function toggleLike(id) {if (likedIds.includes(id)) {setLikedIds(likedIds.filter((likedId) => likedId !== id))} else {setLikedIds([...likedIds, id])}}
+  function matchesFilters(student) {
+    return (
+      (filters.major === '' || student.major === filters.major) &&
+      (filters.year === '' || student.year === filters.year) &&
+      (filters.interests === '' || student.interests.includes(filters.interests))
+    )
+  }
+  let shownStudents = []
+  let title = 'Profile page coming soon'
+  if (page === 'explore') {
+    shownStudents = students.filter(matchesFilters)
+    title = 'Students waiting to connect: ' + shownStudents.length
+  }
+  if (page === 'connections') {
+    shownStudents = students.filter((student) => likedIds.includes(student.id))
+    title = 'Students you liked: ' + shownStudents.length
+  }
+  return(
+    <div className="App"></div>
   )
 }
 
