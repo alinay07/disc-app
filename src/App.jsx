@@ -5,7 +5,7 @@ import viteLogo from './assets/vite.svg'
 import { students } from './students'
 import './App.css'
 
-
+const noFilters = { search: '', major: '', year: '', interests: '' }
 
 function NavBar({page, setPage, likedCount}) {
   return(
@@ -13,7 +13,7 @@ function NavBar({page, setPage, likedCount}) {
       <span className="logo">Wildcat Connect</span>
       <nav className = "nav-links" aria-label="Main navigation">
         <button className={page === 'explore' ? 'active' : ''} onClick={() => setPage('explore')}>Explore</button>
-        <button className={page === 'connections  ' ? 'active' : ''} onClick={() => setPage('matches')}>Matches ({likedCount})</button>
+        <button className={page === 'connections' ? 'active' : ''} onClick={() => setPage('connections')}>Matches ({likedCount})</button>
         <button className={page === 'profile' ? 'active' : ''} onClick={() => setPage('profile')}>Profile</button>
       </nav>
     </header>
@@ -24,8 +24,8 @@ function FilterBar({filters, setFilters}) {
   return(
     <div className="filter-wrap">
       <div className="filter-bar">
-        <input className="filter-field" type="search" placeholder="Search" aria-label="Search students" value={filters.search} onChange={(e) => setFilters({...filters, search: event.target.value})}/>
-        <select className="filter-field" aria-label="Filter by major" value={filters.major} onChange={(e) => setFilters({...filters, major: event.target.value})}>
+        <input className="filter-field" type="search" placeholder="Search" aria-label="Search students" value={filters.search} onChange={(event) => setFilters({...filters, search: event.target.value})}/>
+        <select className="filter-field" aria-label="Filter by major" value={filters.major} onChange={(event) => setFilters({...filters, major: event.target.value})}>
           <option value="">Major</option>
           <option value="CS">CS</option>
           <option value="Econ">Econ</option>
@@ -33,13 +33,13 @@ function FilterBar({filters, setFilters}) {
           <option value="Music">Music</option>
           <option value="Physics">Physics</option>
         </select>
-        <select className="filter-field" aria-label="Filter by graduation year" value={filters.year} onChange={(e) => setFilters({...filters, year: event.target.value})}>
+        <select className="filter-field" aria-label="Filter by graduation year" value={filters.year} onChange={(event) => setFilters({...filters, year: event.target.value})}>
           <option value="">Graduation Year</option>
           <option value="2027">2027</option>
           <option value="2028">2028</option>
           <option value="2029">2029</option>
         </select>
-        <select className="filter-field" aria-label="Filter by interests" value={filters.interests} onChange={(e) => setFilters({...filters, interests: event.target.value})}>
+        <select className="filter-field" aria-label="Filter by interests" value={filters.interests} onChange={(event) => setFilters({...filters, interests: event.target.value})}>
           <option value="">Interests</option>
           <option value="Coding">Coding</option>
           <option value="Coffee">Coffee</option>
@@ -60,7 +60,7 @@ function FilterBar({filters, setFilters}) {
 function ProfileCard({student, isLiked, onLike}) {
   return(
     <article className="profile-card">
-      <div className="card-header">
+      <div className="card-cover">
         <span className="match-badge">{student.match}% Match</span>
         <div className="card-avatar" aria-hidden="true"></div>
       </div>
@@ -88,6 +88,7 @@ function App() {
   function toggleLike(id) {if (likedIds.includes(id)) {setLikedIds(likedIds.filter((likedId) => likedId !== id))} else {setLikedIds([...likedIds, id])}}
   function matchesFilters(student) {
     return (
+      student.name.toLowerCase().includes(filters.search.toLowerCase()) &&
       (filters.major === '' || student.major === filters.major) &&
       (filters.year === '' || student.year === filters.year) &&
       (filters.interests === '' || student.interests.includes(filters.interests))
@@ -108,7 +109,7 @@ function App() {
       <NavBar page={page} setPage={setPage} likedCount={likedIds.length}/>
       {page === 'explore' && <FilterBar filters={filters} setFilters={setFilters}/>}
       <main className="explore">
-        <h1 className="explore-title">{title}</h1>
+        <h1 className="section-title">{title}</h1>
         <div className="profile-grid">
           {shownStudents.map((student) => (
             <ProfileCard key={student.id} student={student} isLiked={likedIds.includes(student.id)} onLike={() => toggleLike(student.id)}/>
