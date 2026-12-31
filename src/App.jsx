@@ -104,7 +104,21 @@ function App() {
     title = 'Students you liked: ' + shownStudents.length
   }
   return(
-    <div className="App"></div>
+    <div>
+      <NavBar page={page} setPage={setPage} likedCount={likedIds.length}/>
+      {page === 'explore' && <FilterBar filters={filters} setFilters={setFilters}/>}
+      <main className="explore">
+        <h1 className="explore-title">{title}</h1>
+        <div className="profile-grid">
+          {shownStudents.map((student) => (
+            <ProfileCard key={student.id} student={student} isLiked={likedIds.includes(student.id)} onLike={() => toggleLike(student.id)}/>
+          ))}
+        </div>
+      </main>
+      <footer className="footer">
+        <span className="logo">Wildcat Connect</span>
+      </footer>
+    </div>
   )
 }
 
