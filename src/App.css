@@ -31,13 +31,9 @@ body {
   border-bottom: 1px solid var(--line);
 }
 .logo { font-size: 22px; font-weight: 800; color: var(--purple); letter-spacing: -0.5px; }
-.nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
-.nav-links button {
-  background: none; border: none; color: var(--ink);
-  font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
-}
-.nav-links button.active { color: var(--purple); font-weight: 700; }
-.nav-links button:hover { color: var(--purple); text-decoration: underline; }
+.nav-links a { color: var(--ink); font-size: 14px; font-weight: 500; text-decoration: none; }
+.nav-links a.active { color: var(--purple); font-weight: 700; }
+.nav-links a:hover { color: var(--purple); text-decoration: underline; }
 
 .filter-wrap { padding: 24px 48px; background-color: var(--white); border-bottom: 1px solid var(--line); }
 .filter-bar {
@@ -109,3 +105,9 @@ body {
   background-color: var(--ink); color: var(--white); padding: 28px 48px;
 }
 .footer .logo { color: var(--white); }
+
+img.card-avatar { object-fit: cover; }
+.card-name a { color: var(--ink); text-decoration: none; }
+.card-name a:hover { color: var(--purple); text-decoration: underline; }
+.status { color: var(--muted); margin-bottom: 24px; }
+.back-link { display: inline-block; margin-bottom: 16px; color: var(--purple); }
